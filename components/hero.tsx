@@ -25,14 +25,13 @@ export default function Hero() {
             </span>
           </motion.h1>
           
-          <motion.p
+            <motion.p
             className="text-xl md:text-2xl text-gray-600 dark:text-gray-400 mb-8"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4 }}
           >
-            Full Stack Developer & Founder of{' '}
-            <span className="font-semibold text-blue-600 dark:text-blue-400">ZenVue</span>
+            Full Stack Developer
           </motion.p>
           
           <motion.p
@@ -80,7 +79,7 @@ export default function Hero() {
             {[
               { icon: Github, href: 'https://github.com/LloydMatare', label: 'GitHub' },
               { icon: Linkedin, href: 'https://linkedin.com/in/lloydmatare', label: 'LinkedIn' },
-              { icon: Mail, href: 'mailto:lloyd@zenvue.co.zw', label: 'Email' },
+              { icon: Mail, href: 'mailto:srucklee@gmail.com', label: 'Email' },
             ].map((social, index) => (
               <motion.a
                 key={social.label}

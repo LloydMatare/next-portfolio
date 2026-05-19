@@ -1,10 +1,9 @@
 'use client'
 
 import React from 'react'
-import { motion } from 'framer-motion'
 import Header from '@/components/header'
 import Footer from '@/components/footer'
-import Hero from '@/components/hero'
+import HeroThree from '@/components/canvas/hero-three'
 import About from '@/components/about'
 import Projects from '@/components/projects'
 import Experience from '@/components/experience'
@@ -16,7 +15,7 @@ export default function Home() {
       <Header />
       <main>
         <section id="home">
-          <Hero />
+          <HeroThree />
         </section>
         <section id="about">
           <About />

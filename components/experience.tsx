@@ -3,99 +3,105 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 import { Calendar, MapPin, ExternalLink } from 'lucide-react'
+import { useGsapFadeIn } from '@/hooks/use-gsap'
 
 export default function Experience() {
+  const sectionRef = useGsapFadeIn()
+
   const experiences = [
     {
-      title: "Founder & Lead Developer",
-      company: "ZenVue",
-      period: "2022 - Present",
-      location: "Remote",
-      description: [
-        "Lead development of custom web applications for clients worldwide",
-        "Built and manage a team of developers and designers",
-        "Implemented agile development methodologies",
-        "Delivered 50+ successful projects across various industries"
-      ],
-      technologies: ["Next.js", "React", "Node.js", "MongoDB", "AWS"],
-      link: "https://zenvue.co.zw"
-    },
-    {
-      title: "Senior Full Stack Developer",
-      company: "TechCorp Solutions",
-      period: "2020 - 2022",
+      title: "Software Developer",
+      company: "Compulink",
+      period: "2023 - Present",
       location: "Harare, Zimbabwe",
       description: [
-        "Developed and maintained enterprise-level applications",
-        "Mentored junior developers and conducted code reviews",
-        "Optimized application performance leading to 40% faster load times",
-        "Integrated third-party APIs and payment systems"
+        "Developing and maintaining software solutions for business clients",
+        "Building web applications and internal tools",
+        "Collaborating with cross-functional teams to deliver projects",
+        "Implementing modern development practices and workflows"
       ],
-      technologies: ["Vue.js", "Express", "PostgreSQL", "Docker", "Redis"]
+      technologies: ["TypeScript", "Next.js", "React", "Node.js", "MongoDB"],
+      link: "https://compulink.co.zw",
     },
     {
-      title: "Full Stack Developer",
-      company: "Digital Innovations",
-      period: "2018 - 2020",
+      title: "Web Monitoring / Software",
+      company: "Ministry of I.C.T / City Solve Enterprise",
+      period: "2019 - 2020",
       location: "Harare, Zimbabwe",
       description: [
-        "Built responsive web applications for various clients",
-        "Collaborated with design teams to implement UI/UX designs",
-        "Developed RESTful APIs and database architectures",
-        "Participated in client meetings and project planning"
+        "Monitored web systems and software infrastructure",
+        "Provided technical support and system maintenance",
+        "Assisted with software deployment and testing",
+        "Documented technical processes and procedures"
       ],
-      technologies: ["React", "Python", "MongoDB", "Firebase", "Heroku"]
+      technologies: ["Web Technologies", "System Monitoring", "Technical Support"],
+      link: undefined,
+    },
+    {
+      title: "Receptionist / Runner",
+      company: "City Solve Enterprise",
+      period: "2011 - 2012",
+      location: "Harare, Zimbabwe",
+      description: [
+        "Managed front desk operations and client inquiries",
+        "Coordinated office communications and document handling",
+        "Provided administrative support to the team",
+        "Maintained organized filing and record systems"
+      ],
+      technologies: ["Office Administration", "Communication", "Organization"],
+      link: undefined,
     }
   ]
 
   return (
-    <section className="py-20 bg-gray-50 dark:bg-gray-800">
+    <section className="py-20 bg-white dark:bg-gray-900">
       <div className="container mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Work <span className="text-blue-600 dark:text-blue-400">Experience</span>
-          </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto mb-8" />
-          <p className="text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
-            My professional journey through the tech industry, building experience 
-            and expertise with each role.
-          </p>
-        </motion.div>
+        <div ref={sectionRef}>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              Work <span className="bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">Experience</span>
+            </h2>
+            <div className="w-24 h-1 bg-gradient-to-r from-indigo-500 to-purple-500 mx-auto mb-8 rounded-full" />
+            <p className="text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
+              My professional journey through the tech industry, building experience
+              and expertise with each role.
+            </p>
+          </motion.div>
+        </div>
 
         <div className="max-w-4xl mx-auto">
           {experiences.map((exp, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.2 }}
+              initial={{ opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: index * 0.2 }}
               className="relative mb-12"
             >
-              {/* Timeline line */}
               {index !== experiences.length - 1 && (
-                <div className="absolute left-6 top-16 w-0.5 h-full bg-blue-200 dark:bg-blue-800" />
+                <div className="absolute left-6 top-16 w-0.5 h-full bg-gradient-to-b from-indigo-400 to-purple-500" />
               )}
-              
+
               <div className="flex items-start space-x-6">
-                {/* Timeline dot */}
-                <div className="flex-shrink-0 w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center">
-                  <Calendar className="w-6 h-6 text-white" />
+                <div className="flex-shrink-0 relative">
+                  <div className="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex items-center justify-center shadow-lg">
+                    <Calendar className="w-6 h-6 text-white" />
+                  </div>
                 </div>
 
-                {/* Content */}
-                <div className="flex-1 bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
+                <div className="flex-1 bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm hover:shadow-lg transition-all border border-gray-100 dark:border-gray-700 hover:border-indigo-100 dark:hover:border-indigo-900">
                   <div className="flex flex-col md:flex-row md:items-center justify-between mb-4">
                     <div>
                       <h3 className="text-xl font-bold text-gray-900 dark:text-white">
                         {exp.title}
                       </h3>
                       <div className="flex items-center space-x-4 mt-2">
-                        <span className="font-semibold text-blue-600 dark:text-blue-400">
+                        <span className="font-semibold bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">
                           {exp.company}
                         </span>
                         {exp.link && (
@@ -103,7 +109,7 @@ export default function Experience() {
                             href={exp.link}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-gray-400 hover:text-blue-600 transition-colors"
+                            className="text-gray-400 hover:text-indigo-600 transition-colors"
                           >
                             <ExternalLink size={16} />
                           </a>
@@ -125,7 +131,7 @@ export default function Experience() {
                   <ul className="text-gray-600 dark:text-gray-400 mb-4 space-y-2">
                     {exp.description.map((item, i) => (
                       <li key={i} className="flex items-start">
-                        <span className="text-blue-500 mr-2">•</span>
+                        <span className="text-indigo-500 mr-2">•</span>
                         {item}
                       </li>
                     ))}
@@ -135,7 +141,7 @@ export default function Experience() {
                     {exp.technologies.map((tech) => (
                       <span
                         key={tech}
-                        className="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full text-sm font-medium"
+                        className="px-3 py-1 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 rounded-full text-sm font-medium"
                       >
                         {tech}
                       </span>

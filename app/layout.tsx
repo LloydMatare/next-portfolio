@@ -6,7 +6,7 @@ const inter = Inter({ subsets: ['latin'] })
 
 export const metadata = {
   title: 'Lloyd Matare - Full Stack Developer',
-  description: 'Portfolio of Lloyd Matare, Full Stack Developer and Founder of ZenVue',
+  description: 'Portfolio of Lloyd Matare, Software Developer at Compulink',
 }
 
 export default function RootLayout({
