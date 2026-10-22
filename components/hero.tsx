@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react'
 import { animate, createScope, stagger } from 'animejs'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, Cloud, Code2, Database, Github, GitBranch, Linkedin, MapPin, Server, Terminal } from 'lucide-react'
+import ToolkitCarousel from './toolkit-carousel'
 
 function DeploymentVisual() {
   const root = useRef<HTMLDivElement>(null)
@@ -90,7 +91,7 @@ export default function Hero() {
         <a href="#about"><ArrowDown size={15} /> SCROLL TO DISCOVER</a>
         <span>FROM INTERFACE TO INFRASTRUCTURE</span>
       </div>
-      <div className="tech-strip"><div className="site-container tech-strip-inner"><span className="tech-strip-label">MY EVERYDAY TOOLKIT</span>{['TypeScript', 'React', 'Next.js', 'Node.js', 'AWS', 'Docker', 'Linux'].map(tech => <span key={tech}>{tech}</span>)}</div></div>
+      <ToolkitCarousel />
     </div>
   )
 }

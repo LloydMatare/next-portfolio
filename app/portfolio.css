@@ -78,8 +78,18 @@ html:has(.portfolio) {
 .portfolio .hero-baseline a { display: flex; align-items: center; gap: 10px; }
 .portfolio .hero-baseline a:hover { color: var(--cyan); }
 .portfolio .tech-strip { background: #0b131d; border-block: 1px solid var(--line); }
-.portfolio .tech-strip-inner { display: flex; justify-content: space-between; align-items: center; gap: 25px; padding-block: 25px; color: #abb8c7; font-size: 14px; font-weight: 500; flex-wrap: wrap; }
-.portfolio .tech-strip-inner .tech-strip-label { font: 9px ui-monospace, monospace; letter-spacing: 1.2px; color: var(--faint); padding-right: 30px; border-right: 1px solid #ffffff16; }
+.portfolio .tech-strip-inner { display: flex; align-items: center; gap: 25px; padding-block: 21px; color: #abb8c7; font-size: 14px; font-weight: 500; }
+.portfolio .toolkit-label-group { display: flex; flex-shrink: 0; align-items: center; gap: 12px; padding-right: 22px; border-right: 1px solid #ffffff16; }
+.portfolio .tech-strip-label { font: 9px ui-monospace, monospace; letter-spacing: 1.2px; color: var(--faint); white-space: nowrap; }
+.portfolio .toolkit-pause { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border: 1px solid #ffffff16; border-radius: 6px; color: var(--subtle); }
+.portfolio .toolkit-pause:hover { color: var(--cyan); border-color: #70ebd640; }
+.portfolio .toolkit-viewport { flex: 1; min-width: 0; overflow: hidden; padding-block: 5px; mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+.portfolio .toolkit-track { display: flex; width: max-content; animation: toolkit-scroll 85s linear infinite; }
+.portfolio .toolkit-group { display: flex; align-items: center; flex-shrink: 0; gap: 40px; padding: 0 40px 0 0; margin: 0; list-style: none; }
+.portfolio .toolkit-group li { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+.portfolio .toolkit-separator { width: 4px; height: 4px; border-radius: 50%; background: #70ebd670; }
+.portfolio .toolkit-track[data-paused="true"], .portfolio .toolkit-viewport:hover .toolkit-track { animation-play-state: paused; }
+@keyframes toolkit-scroll { to { transform: translateX(-50%); } }
 
 /* The diagram stays in the document flow; no WebGL or external assets. */
 .portfolio .deployment-visual { position: relative; border: 1px solid #75e8d51a; border-radius: 16px; background: linear-gradient(155deg, #10202b99, #0b121cf5); box-shadow: 0 30px 90px #0004; padding: 18px; }
@@ -278,8 +288,9 @@ html:has(.portfolio) {
   .portfolio .cloud-core small { font-size: 6px; }
   .portfolio .terminal-window { padding: 10px; font-size: 7px; }
   .portfolio .visual-topline, .portfolio .visual-bottomline { font-size: 6px; }
-  .portfolio .tech-strip-inner { justify-content: center; gap: 22px; font-size: 12px; }
-  .portfolio .tech-strip-inner .tech-strip-label { width: 100%; text-align: center; padding: 0; border: 0; }
+  .portfolio .tech-strip-inner { flex-direction: column; align-items: stretch; gap: 14px; font-size: 12px; }
+  .portfolio .toolkit-label-group { justify-content: center; padding: 0; border: 0; }
+  .portfolio .toolkit-group { gap: 32px; padding-right: 32px; }
   .portfolio .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .portfolio .about-intro { gap: 30px; }
   .portfolio .contact-grid { gap: 30px; }
@@ -318,7 +329,7 @@ html:has(.portfolio) {
   .portfolio .visual-topline, .portfolio .visual-bottomline { font-size: 7px; }
   .portfolio .hero-baseline { font-size: 8px; padding-bottom: 24px; }
   .portfolio .hero-baseline > span { display: none; }
-  .portfolio .tech-strip-inner { gap: 18px 25px; }
+  .portfolio .tech-strip-inner { gap: 14px; }
   .portfolio .section-heading { margin-bottom: 30px; }
   .portfolio .section-heading h2 { font-size: 35px; letter-spacing: -1.3px; }
   .portfolio .eyebrow { font-size: 9px; letter-spacing: 1.5px; margin-bottom: 17px; }
@@ -381,4 +392,9 @@ html:has(.portfolio) {
 @media (prefers-reduced-motion: reduce) {
   html:has(.portfolio) { scroll-behavior: auto; }
   .portfolio *, .portfolio *::before, .portfolio *::after { animation: none !important; transition: none !important; }
+  .portfolio .toolkit-pause { display: none; }
+  .portfolio .toolkit-viewport { mask-image: none; overflow: visible; }
+  .portfolio .toolkit-track { width: 100%; }
+  .portfolio .toolkit-group { flex-wrap: wrap; gap: 16px 25px; padding: 0; flex-shrink: 1; }
+  .portfolio .toolkit-group[aria-hidden="true"] { display: none; }
 }

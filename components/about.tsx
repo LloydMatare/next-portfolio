@@ -7,7 +7,7 @@ import { Dialog, DialogTrigger, DialogContent, DialogTitle } from './ui/dialog'
 
 const expertise = [
   { icon: Code2, number: '01', title: 'Software development', description: 'Responsive interfaces and maintainable applications, built around the people who use them.', technologies: ['TypeScript', 'React', 'Next.js', 'Node.js', 'Python', 'REST APIs'] },
-  { icon: Cloud, number: '02', title: 'Cloud & delivery', description: 'Connecting application code to reliable infrastructure with repeatable deployment workflows.', technologies: ['AWS', 'Docker', 'Linux', 'CI/CD', 'Vercel', 'Git'] },
+  { icon: Cloud, number: '02', title: 'Cloud & delivery', description: 'Connecting application code to reliable infrastructure with repeatable deployment workflows.', technologies: ['AWS', 'Azure', 'Docker', 'Linux', 'CI/CD', 'Vercel', 'Git'] },
   { icon: Database, number: '03', title: 'Data & backend systems', description: 'Thoughtful APIs and data layers that keep business applications connected and dependable.', technologies: ['PostgreSQL', 'MongoDB', 'Redis', 'Firebase', 'Express', 'Convex'] },
   { icon: Smartphone, number: '04', title: 'Cross-platform experiences', description: 'Bringing consistent, useful experiences to the web, desktop, and mobile.', technologies: ['React Native', 'Electron', 'Vue.js', 'Tailwind CSS'] },
 ]
