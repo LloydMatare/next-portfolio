@@ -5,8 +5,8 @@ import { ThemeProvider } from '@/components/theme-provider'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata = {
-  title: 'Lloyd Matare - Full Stack Developer',
-  description: 'Portfolio of Lloyd Matare, Software Developer at Compulink',
+  title: 'Lloyd Matare | Software Developer & Cloud Engineering',
+  description: 'Software development, cloud infrastructure, and thoughtful digital experiences. Explore projects and experience from Lloyd Matare, Software Developer at Compulink in Harare, Zimbabwe.',
 }
 
 export default function RootLayout({

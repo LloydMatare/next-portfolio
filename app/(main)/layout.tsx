@@ -7,11 +7,7 @@ interface Props {
 
 function HomeLayout({children}: Props) {
   return (
-    <div>
-      <main className="">
-        {children}
-      </main>
-    </div>
+    <>{children}</>
   )
 }
 

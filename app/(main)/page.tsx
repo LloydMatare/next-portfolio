@@ -1,9 +1,10 @@
 'use client'
 
 import React from 'react'
+import { MotionConfig } from 'framer-motion'
 import Header from '@/components/header'
 import Footer from '@/components/footer'
-import HeroThree from '@/components/canvas/hero-three'
+import Hero from '@/components/hero'
 import About from '@/components/about'
 import Projects from '@/components/projects'
 import Experience from '@/components/experience'
@@ -11,20 +12,22 @@ import Contact from '@/components/contacts'
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors">
+    <MotionConfig reducedMotion="user">
+    <div className="portfolio">
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <Header />
-      <main>
+      <main id="main-content">
         <section id="home">
-          <HeroThree />
+          <Hero />
         </section>
         <section id="about">
           <About />
         </section>
-        <section id="experience">
-          <Experience />
-        </section>
         <section id="projects">
           <Projects />
+        </section>
+        <section id="experience">
+          <Experience />
         </section>
         <section id="contact">
           <Contact />
@@ -32,5 +35,6 @@ export default function Home() {
       </main>
       <Footer />
     </div>
+    </MotionConfig>
   )
 }
