@@ -3,6 +3,7 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react'
 import { ArrowUpRight, Check, Github, Linkedin, Loader2, Mail, MapPin, Phone, Send } from 'lucide-react'
 import SectionHeading, { Reveal } from './section-heading'
+import { CONTACT_EMAIL } from '@/lib/contact'
 
 const initialForm = { name: '', email: '', subject: '', message: '' }
 
@@ -36,7 +37,7 @@ export default function Contact() {
         <div className="contact-grid">
           <Reveal className="contact-details">
             <p className="contact-note">Good things start with a conversation. Tell me what you&apos;re working on and where I can help.</p>
-            <a className="email-link" href="mailto:srucklee@gmail.com">srucklee@gmail.com <ArrowUpRight size={22} /></a>
+            <a className="email-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL} <ArrowUpRight size={22} /></a>
             <a className="contact-detail" href="tel:+263778191278"><Phone size={17} /> +263 778 191 278</a>
             <p className="contact-detail"><MapPin size={17} /> Harare, Zimbabwe</p>
             <div className="contact-socials"><a href="https://github.com/LloydMatare" target="_blank" rel="noopener noreferrer"><Github size={17} /> GitHub <ArrowUpRight size={13} /></a><a href="https://linkedin.com/in/lloydmatare" target="_blank" rel="noopener noreferrer"><Linkedin size={17} /> LinkedIn <ArrowUpRight size={13} /></a></div>
@@ -59,7 +60,7 @@ export default function Contact() {
                   </div>
                   <div className="form-field"><label htmlFor="subject">What&apos;s on your mind?</label><input id="subject" name="subject" placeholder="A project, an opportunity, a good idea..." maxLength={200} required value={form.subject} onChange={handleChange} /></div>
                   <div className="form-field"><label htmlFor="message">A little about your project</label><textarea id="message" name="message" rows={5} placeholder="Tell me what you’re building..." maxLength={5000} required value={form.message} onChange={handleChange} /></div>
-                  {status === 'error' && <p className="form-error" role="alert">Your message couldn&apos;t be sent. Please try again or email <a href="mailto:srucklee@gmail.com">srucklee@gmail.com</a> directly.</p>}
+                  {status === 'error' && <p className="form-error" role="alert">Your message couldn&apos;t be sent. Please try again or email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> directly.</p>}
                   <button className="button-primary submit-button" type="submit" disabled={status === 'sending'}>{status === 'sending' ? <>Sending message <Loader2 size={17} className="loading-icon" /></> : <>Send message <Send size={16} /></>}</button>
                 </fieldset>
                 <p className="form-footnote">Your details are used to respond to your message.</p>

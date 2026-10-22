@@ -9,6 +9,7 @@ import About from '@/components/about'
 import Projects from '@/components/projects'
 import Experience from '@/components/experience'
 import Contact from '@/components/contacts'
+import BackToTop from '@/components/back-to-top'
 
 export default function Home() {
   return (
@@ -34,6 +35,7 @@ export default function Home() {
         </section>
       </main>
       <Footer />
+      <BackToTop />
     </div>
     </MotionConfig>
   )

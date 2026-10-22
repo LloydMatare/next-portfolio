@@ -20,7 +20,19 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Learn More
+
+## Contact email configuration
+
+The contact form delivers enquiries to `lloydsmatare@gmail.com` using Resend.
+Configure `RESEND_API_KEY` and `RESEND_FROM_EMAIL` in `.env.local` for local development and in your hosting provider's environment settings for deployment. Never commit your API key.
+
+`RESEND_FROM_EMAIL` must be a sender on a domain verified in your Resend account (for example, `Portfolio Contact <portfolio@evolveictsummit.com>`). Do not use the Gmail inbox as the sender: Gmail is the recipient, and the visitor's validated email is set as Reply-To.
+
+The `onboarding@resend.dev` test sender can only send to your Resend account email. The form sends one notification to the portfolio owner, rather than an automatic email to arbitrary visitors. Success means Resend accepted the message; final delivery can be checked in the Resend dashboard.
+
+`MONGODB_URI` is optional for contact delivery. When configured, messages are also saved for the admin inbox; a database outage does not mark an accepted email as failed.
+
+## Next.js resources
 
 To learn more about Next.js, take a look at the following resources:
 

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useScroll, useSpring, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, Command, Menu, X } from 'lucide-react'
+import ThemeToggle from './theme-toggle'
 
 const navigation = [
   { name: 'Overview', id: 'home' },
@@ -78,10 +79,13 @@ export default function Header() {
             </a>
           ))}
         </div>
-        <a className="nav-cta" href="#contact">Let&apos;s talk <ArrowUpRight size={16} /></a>
-        <button ref={menuButton} type="button" className="menu-toggle" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}>
-          {open ? <X size={21} /> : <Menu size={21} />}
-        </button>
+        <div className="nav-actions">
+          <ThemeToggle />
+          <a className="nav-cta" href="#contact">Let&apos;s talk <ArrowUpRight size={16} /></a>
+          <button ref={menuButton} type="button" className="menu-toggle" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}>
+            {open ? <X size={21} /> : <Menu size={21} />}
+          </button>
+        </div>
         <AnimatePresence>
           {open && (
             <motion.div ref={menu} id="mobile-navigation" className="mobile-nav" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
